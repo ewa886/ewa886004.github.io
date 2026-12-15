@@ -222,14 +222,15 @@
       .chip{ display:none; }
       .tile{ grid-template-columns:56px 1fr; }
     }
+    .newtag{display:inline-block;align-self:flex-start;background:#fde7e7;color:#9b3b3b;border:1px solid #f2c4c4;border-radius:999px;padding:1px 10px;font-size:.8rem;font-weight:800;}
   </style>
 </head>
 
 <body>
 <div class="wrap">
   <div class="header">
-    <h1 class="title">地方氣候變遷政策與計畫（PDF）</h1>
-    <p class="hint">點標題或按鈕即可查看政策 PDF</p>
+    <h1 class="title">地方氣候變遷政策與計畫</h1>
+    <p class="hint">點標題或按鈕即可查看 PDF；標示「115年新增」者為今年新增資料（更新：115 年 12 月）</p>
   </div>
 
   <div class="filters">
@@ -243,6 +244,8 @@
         <option value="治理">治理</option>
         <option value="防災">防災</option>
         <option value="國土/環境">國土/環境</option>
+        <option value="學術研究">學術研究</option>
+        <option value="new">115年新增</option>
       </select>
     </label>
     <div class="control"><span>顯示</span><strong id="count">0</strong></div>
@@ -268,22 +271,45 @@
 
 <script>
 const DATA = [
-  {no:"01",chip:"ADAPT",type:"調適",meta:"宜蘭縣｜114",title:"宜蘭縣氣候變遷調適執行方案（核定本）",desc:"透過氣候推估（溫度、降雨、海平面上升等）與脆弱度分析，檢視宜蘭各領域的氣候風險，提出跨局處調適策略，包括防災、水資源韌性、海岸保護、農業調適、社區韌性、公共衛生防護等。",pdf:"114_宜蘭縣_宜蘭縣氣候變遷調適執行方案（核定本）.pdf"},
-  {no:"02",chip:"MITI",type:"減緩",meta:"宜蘭縣｜108",title:"宜蘭縣第一期溫室氣體管制執行方案（107–109 年）",desc:"第一期方案是宜蘭縣最早系統化的減碳政策，奠定地方排放盤查、部門別減量策略、執行架構及治理基礎，並為第二期方案（110–114）鋪陳完整政策路徑。",pdf:"108_宜蘭縣_宜蘭縣第一期溫室氣體管制執行方案（107–109 年）.pdf"},
-  {no:"03",chip:"GOV",type:"治理",meta:"宜蘭縣｜112",title:"112 年宜蘭縣因應氣候變遷溫室氣體盤查及執行方案策略研擬專案工作計畫",desc:"此計畫偏向減緩（mitigation）＋治理（governance），目的為提升地方盤查能力、建立淨零政策基礎並研擬地方版自治條例。",pdf:"112_宜蘭縣_112 年宜蘭縣因應氣候變遷溫室氣體盤查及執行方案策略研擬專案工作計畫.pdf"},
-  {no:"04",chip:"MITI",type:"減緩",meta:"宜蘭縣｜112",title:"宜蘭縣第二期溫室氣體減量執行方案（核定本）",desc:"方案屬於減緩（mitigation）政策，透過能源轉型、節能措施、住商建築改善、交通減碳與廢棄物管理，降低宜蘭縣整體溫室氣體排放量，並與國家 2050 淨零目標接軌。",pdf:"112_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案（核定本）.pdf"},
-  {no:"05",chip:"GOV",type:"治理",meta:"宜蘭縣｜99",title:"宜蘭縣氣候變遷因應推動會設置要點（原低碳推動小組）",desc:"此為全縣氣候變遷治理的最高層級平台，負責整合調適＋減碳政策，確保所有局處策略一致與行動落實。",pdf:"99_宜蘭縣_宜蘭縣氣候變遷因應推動會設置要點（原低碳推動小組）.pdf"},
-  {no:"06",chip:"DRR",type:"防災",meta:"宜蘭縣｜100",title:"宜蘭縣危險潛勢區域管理辦法",desc:"此辦法以極端降雨、山崩、海岸侵蝕等風險為依據，對危險地區進行公告、管制與防救規範，是地方調適制度工具。",pdf:"100_宜蘭縣_宜蘭縣危險潛勢區域管理辦法.pdf"},
-  {no:"07",chip:"DRR",type:"防災",meta:"宜蘭縣｜113",title:"宜蘭縣地區災害防救計畫(113年)",desc:"此計畫涵蓋颱洪、淹水、土石流、海嘯、寒害等重大天然災害，為地方氣候調適的核心防災手段。",pdf:"113_宜蘭縣_宜蘭縣地區災害防救計畫(113年).pdf"},
-  {no:"08",chip:"ADAPT",type:"調適",meta:"宜蘭縣｜113",title:"宜蘭縣氣候變遷調適執行方案 113 年成果報告",desc:"本成果報告為宜蘭縣氣候變遷調適方案的年度執行盤整文件。",pdf:"113_宜蘭縣_宜蘭縣氣候變遷調適執行方案 113 年成果報告.pdf"},
-  {no:"09",chip:"MITI",type:"減緩",meta:"宜蘭縣｜114",title:"宜蘭縣第二期溫室氣體減量執行方案 113 年成果報告",desc:"呈現 113 年宜蘭縣減碳成果與部門改善程度。",pdf:"114_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案 113 年成果報告.pdf"},
-  {no:"10",chip:"MITI",type:"減緩",meta:"宜蘭縣｜112",title:"宜蘭縣第二期溫室氣體減量執行方案 - 111 年成果報告",desc:"減緩與調適並行。",pdf:"112_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案 - 111 年成果報告.pdf"},
-  {no:"11",chip:"MITI",type:"減緩",meta:"宜蘭縣｜110",title:"宜蘭縣第一期溫室氣體管制執行方案成果報告",desc:"建立縣市 GHG 減量制度。",pdf:"110_宜蘭縣_宜蘭縣第一期溫室氣體管制執行方案成果報告.pdf"},
-  {no:"12",chip:"DRR",type:"防災",meta:"宜蘭縣｜112",title:"112年宜蘭縣水災危險潛勢地區保全計畫",desc:"強化淹水高風險地區保全與應變。",pdf:"112_宜蘭縣_112年宜蘭縣水災危險潛勢地區保全計畫.pdf"},
-  {no:"13",chip:"MITI",type:"減緩",meta:"宜蘭縣｜103–109",title:"宜蘭縣低碳永續家園運作體系及執行成效管考計畫（103–109）",desc:"社區低碳與能源節約。",pdf:"103-109_宜蘭縣_宜蘭縣低碳永續家園運作體系及執行成效管考計畫.pdf"},
-  {no:"14",chip:"LAND",type:"國土/環境",meta:"宜蘭縣｜110",title:"宜蘭縣國土計畫(核定本)(110年4月)",desc:"多面向強化地方氣候韌性。",pdf:"110_宜蘭縣_宜蘭縣國土計畫(核定本)(110年4月).pdf"},
-  {no:"15",chip:"GOV",type:"治理",meta:"宜蘭縣｜106",title:"106年度宜蘭縣環保局因應氣候變遷執行計畫",desc:"提升節能與治理能力。",pdf:"106_宜蘭縣_106年度宜蘭縣環保局因應氣候變遷執行計畫.pdf"},
-  {no:"16",chip:"LAND",type:"國土/環境",meta:"宜蘭縣｜110",title:"110年宜蘭縣環境保護計畫(第七版)",desc:"整合減緩與調適的環境治理。",pdf:"110_宜蘭縣_110年宜蘭縣環境保護計畫(第七版).pdf"}
+  {"chip": "MITI", "type": "減緩", "meta": "中央｜115", "title": "第三期溫室氣體減量行動方案（115–119 年）", "desc": "依《氣候變遷因應法》訂定，涵蓋能源、製造、運輸、住商、農業、環境六大部門的第三期減量行動方案（本檔已合併六部門）。", "pdf": "115_全台_第三期溫室氣體減量行動方案(115-119年).pdf", "isNew": true, "no": "01"},
+  {"chip": "MITI", "type": "減緩", "meta": "中央｜115", "title": "第三期溫室氣體階段管制目標（核定）", "desc": "國家第三期（115–119 年）溫室氣體階段管制目標，為各部門與地方減量方案的上位依據。", "pdf": "115_全台_第三期溫室氣體階段管制目標(核定).pdf", "isNew": true, "no": "02"},
+  {"chip": "MITI", "type": "減緩", "meta": "中央｜114", "title": "我國國家自定貢獻 NDC 3.0（核定本）", "desc": "臺灣 2035 年國家自定貢獻（NDC 3.0），設定 2035 年減碳轉型里程碑並銜接 2050 淨零目標。", "pdf": "115_全台_國家自定貢獻NDC3.0(核定本).pdf", "isNew": true, "no": "03"},
+  {"chip": "GOV", "type": "治理", "meta": "中央｜112", "title": "氣候變遷因應法", "desc": "國家氣候治理的母法，規範減量、調適、碳定價與地方氣候變遷因應推動會等制度。", "pdf": "114_全台_氣候變遷因應法.pdf", "isNew": true, "no": "04"},
+  {"chip": "ADAPT", "type": "調適", "meta": "中央｜116–119（研擬中）", "title": "國家氣候變遷調適行動計畫（116–119 年）各領域調適行動方案（研擬中）", "desc": "維生基礎設施、水資源、土地利用、海洋與海岸、能源供給及產業、農業生產、生態系統、健康八大領域調適行動方案（本檔已合併）。", "pdf": "115_全台_國家氣候變遷調適行動計畫(116-119年)(研擬中).pdf", "isNew": true, "no": "05"},
+  {"chip": "ADAPT", "type": "調適", "meta": "中央｜115", "title": "水及流域永續發展行動計畫（2026–2031 年）", "desc": "經濟部於國家氣候變遷對策委員會第七次會議（2026 年 4 月）提出的跨部會流域系統性治理簡報，因應氣候變遷下的極端降雨與乾旱。", "pdf": "115_全台_水及流域永續發展行動計畫(2026-2031年).pdf", "isNew": true, "no": "06"},
+  {"chip": "DRR", "type": "防災", "meta": "中央｜115–118", "title": "因應氣候變遷縣市管河川及排水整體改善計畫（115–118 年）核定本", "desc": "中央補助縣市辦理縣管河川、區域排水改善與逕流分擔的整體計畫，與宜蘭縣淹水調適直接相關。", "pdf": "115_全台_因應氣候變遷縣市管河川及排水整體改善計畫(115-118年).pdf", "isNew": true, "no": "07"},
+  {"chip": "DRR", "type": "防災", "meta": "中央｜116–121", "title": "氣候變遷下大規模崩塌及不安定土砂防減災計畫第三期（116–121 年）", "desc": "針對大規模崩塌潛勢區與不安定土砂的監測、治理與防減災，涵蓋宜蘭山區坡地。", "pdf": "115_全台_氣候變遷下大規模崩塌及不安定土砂防減災計畫第三期(116-121年).pdf", "isNew": true, "no": "08"},
+  {"chip": "DRR", "type": "防災", "meta": "中央｜115", "title": "「災害防救法」部分條文修正草案（懶人包＋總說明及條文對照表）", "desc": "內政部提出的災害防救法修正草案，包含修法重點懶人包與總說明、修正條文對照表。", "pdf": "115_全台_災害防救法部分條文修正草案.pdf", "isNew": true, "no": "09"},
+  {"chip": "GOV", "type": "治理", "meta": "宜蘭縣｜113", "title": "宜蘭縣淨零城市自治條例（草案）", "desc": "宜蘭縣推動淨零轉型的地方自治條例草案（113 年 7 月 9 日訂修），建立地方減碳與調適的法制基礎。", "pdf": "115_宜蘭縣_宜蘭縣淨零城市自治條例(草案).pdf", "isNew": true, "no": "10"},
+  {"chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜115", "title": "宜蘭縣第三期溫室氣體減量執行方案（草案）", "desc": "銜接國家第三期階段管制目標，研擬宜蘭縣 115–119 年各部門減量策略與措施。", "pdf": "115_宜蘭縣_宜蘭縣第三期溫室氣體減量執行方案(草案).pdf", "isNew": true, "no": "11"},
+  {"chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜115", "title": "宜蘭縣第二期溫室氣體減量執行方案 114 年成果報告（含 113 年溫室氣體盤查）", "desc": "第二期方案最後一年執行成果，並附宜蘭縣 113 年溫室氣體排放盤查。", "pdf": "115_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案114年成果報告.pdf", "isNew": true, "no": "12"},
+  {"chip": "ADAPT", "type": "調適", "meta": "宜蘭縣｜115", "title": "宜蘭縣氣候變遷調適執行方案 114 年成果報告", "desc": "調適執行方案 114 年度各局處執行進度、成果與檢討。", "pdf": "115_宜蘭縣_宜蘭縣氣候變遷調適執行方案114年成果報告.pdf", "isNew": true, "no": "13"},
+  {"chip": "SDG", "type": "治理", "meta": "宜蘭縣｜114", "title": "2025 宜蘭縣永續發展目標自願檢視報告（VLR）", "desc": "宜蘭縣對聯合國永續發展目標（SDGs）的自願檢視報告，盤點社會、經濟、環境面向的永續行動（連結至行政院國家永續發展委員會網站）。", "url": "https://ncsd.ndc.gov.tw/_ofu/VLR/439d4152-5e60-47b3-8dc6-df312790e6bd/VLR.pdf", "isNew": true, "no": "14"},
+  {"chip": "TCCIP", "type": "學術研究", "meta": "國科會 TCCIP｜2024", "title": "縣市氣候變遷概述 2024：宜蘭縣", "desc": "宜蘭縣過去氣候變化、氣候現況與全球暖化 2°C 下的未來推估。", "isNew": true, "pdf": "115_宜蘭縣_TCCIP縣市氣候變遷概述2024.pdf", "no": "15"},
+  {"chip": "TCCIP", "type": "學術研究", "meta": "國科會 TCCIP｜2024", "title": "縣市氣候變遷概述 2024 進階版：宜蘭縣（多情境與模式不確定性評估）", "desc": "提供全球暖化 1.5、2、3、4°C 四種情境與模式不確定性範圍，分平地、山區、高山區呈現。", "isNew": true, "pdf": "115_宜蘭縣_TCCIP縣市氣候變遷概述2024進階版(多情境與模式不確定性評估).pdf", "no": "16"},
+  {"chip": "NCDR", "type": "學術研究", "meta": "國家災害防救科技中心｜2026", "title": "縣市氣候變遷概述－宜蘭縣（簡報）", "desc": "國家災害防救科技中心整理的宜蘭縣氣候變遷概述簡報。", "isNew": true, "pdf": "115_宜蘭縣_縣市氣候變遷概述-宜蘭縣(NCDR簡報2026).pdf", "no": "17"},
+  {"chip": "EGU", "type": "學術研究", "meta": "Chuang & Liu｜2025", "title": "Enhancing Resilient Cities under Extreme Disasters due to Climate Change: A Case Study of Yilan County, Taiwan（EGU25-6473）", "desc": "EGU 2025 研討會摘要：以宜蘭縣為例，探討極端災害下的韌性城市。", "isNew": true, "pdf": "115_宜蘭縣_EGU25-6473_Chuang_Liu_2025.pdf", "no": "18"},
+  {"chip": "EGU", "type": "學術研究", "meta": "Chuang & Liu｜2026", "title": "Community-led Nature-based Coastal Protection for DRR and CCA: Yilan Coast, Taiwan（EGU26-4491）", "desc": "EGU 2026 研討會摘要：宜蘭海岸社區主導的自然解方海岸保護，結合減災與調適。", "isNew": true, "pdf": "115_宜蘭縣_EGU26-4491_Chuang_Liu_2026.pdf", "no": "19"},
+  {"chip": "PAPER", "type": "學術研究", "meta": "Hsiao et al.｜2022", "title": "Development and application of flood impact maps under climate change scenarios: A case study of the Yilan area of Taiwan", "desc": "Frontiers in Environmental Science 期刊論文（開放取用）：建立氣候變遷情境下宜蘭地區淹水衝擊圖。", "isNew": true, "pdf": "115_宜蘭縣_Hsiao_et_al_2022_Frontiers.pdf", "no": "20"},
+  {"chip": "PAPER", "type": "學術研究", "meta": "Fang, Chang & Wang｜2023", "title": "Analysis of Sea Level Changes in Eastern Taiwan Coast—Case of Yilan Area", "desc": "IJESD 期刊論文：分析臺灣東部宜蘭海岸的海平面變化（連結至期刊頁面）。", "isNew": true, "url": "https://doi.org/10.18178/ijesd.2023.14.4.1442", "no": "21"},
+  {"chip": "PAPER", "type": "學術研究", "meta": "Rahman et al.｜2025", "title": "Typhoon and Climate History of Northeastern Taiwan During the Holocene: Inferences From Dahu Lake Sediment Core, Ilan Plain", "desc": "以大湖沉積岩芯重建宜蘭平原全新世颱風與氣候史（連結至期刊頁面）。", "isNew": true, "url": "https://doi.org/10.1029/2025PA005282", "no": "22"},
+  {"chip": "PAPER", "type": "學術研究", "meta": "莊睦雄、馬國宸、劉純芳｜2025", "title": "氣候變遷極端降雨對農業發展用地災害風險與國土調適策略之研究－以宜蘭縣壯圍鄉與大同鄉為例", "desc": "中國土木水利工程學刊 37(7)：503–513。以 TCCIP 颱風降雨推估評估農業發展用地災害風險並研提國土調適策略（連結至期刊頁面）。", "isNew": true, "url": "https://doi.org/10.6652/JoCICHE.202511_37(7).0006", "no": "23"},
+  {"no": "24", "chip": "ADAPT", "type": "調適", "meta": "宜蘭縣｜114", "title": "宜蘭縣氣候變遷調適執行方案（核定本）", "desc": "透過氣候推估（溫度、降雨、海平面上升等）與脆弱度分析，檢視宜蘭各領域的氣候風險，提出跨局處調適策略，包括防災、水資源韌性、海岸保護、農業調適、社區韌性、公共衛生防護等。", "pdf": "114_宜蘭縣_宜蘭縣氣候變遷調適執行方案（核定本）.pdf"},
+  {"no": "25", "chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜108", "title": "宜蘭縣第一期溫室氣體管制執行方案（107–109 年）", "desc": "第一期方案是宜蘭縣最早系統化的減碳政策，奠定地方排放盤查、部門別減量策略、執行架構及治理基礎，並為第二期方案（110–114）鋪陳完整政策路徑。", "pdf": "108_宜蘭縣_宜蘭縣第一期溫室氣體管制執行方案（107–109 年）.pdf"},
+  {"no": "26", "chip": "GOV", "type": "治理", "meta": "宜蘭縣｜112", "title": "112 年宜蘭縣因應氣候變遷溫室氣體盤查及執行方案策略研擬專案工作計畫", "desc": "此計畫偏向減緩（mitigation）＋治理（governance），目的為提升地方盤查能力、建立淨零政策基礎並研擬地方版自治條例。", "pdf": "112_宜蘭縣_112 年宜蘭縣因應氣候變遷溫室氣體盤查及執行方案策略研擬專案工作計畫.pdf"},
+  {"no": "27", "chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜112", "title": "宜蘭縣第二期溫室氣體減量執行方案（核定本）", "desc": "方案屬於減緩（mitigation）政策，透過能源轉型、節能措施、住商建築改善、交通減碳與廢棄物管理，降低宜蘭縣整體溫室氣體排放量，並與國家 2050 淨零目標接軌。", "pdf": "112_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案（核定本）.pdf"},
+  {"no": "28", "chip": "GOV", "type": "治理", "meta": "宜蘭縣｜99", "title": "宜蘭縣氣候變遷因應推動會設置要點（原低碳推動小組）", "desc": "此為全縣氣候變遷治理的最高層級平台，負責整合調適＋減碳政策，確保所有局處策略一致與行動落實。", "pdf": "99_宜蘭縣_宜蘭縣氣候變遷因應推動會設置要點（原低碳推動小組）.pdf"},
+  {"no": "29", "chip": "DRR", "type": "防災", "meta": "宜蘭縣｜100", "title": "宜蘭縣危險潛勢區域管理辦法", "desc": "此辦法以極端降雨、山崩、海岸侵蝕等風險為依據，對危險地區進行公告、管制與防救規範，是地方調適制度工具。", "pdf": "100_宜蘭縣_宜蘭縣危險潛勢區域管理辦法.pdf"},
+  {"no": "30", "chip": "DRR", "type": "防災", "meta": "宜蘭縣｜113", "title": "宜蘭縣地區災害防救計畫(113年)", "desc": "此計畫涵蓋颱洪、淹水、土石流、海嘯、寒害等重大天然災害，為地方氣候調適的核心防災手段。", "pdf": "113_宜蘭縣_宜蘭縣地區災害防救計畫(113年).pdf"},
+  {"no": "31", "chip": "ADAPT", "type": "調適", "meta": "宜蘭縣｜113", "title": "宜蘭縣氣候變遷調適執行方案 113 年成果報告", "desc": "本成果報告為宜蘭縣氣候變遷調適方案的年度執行盤整文件。", "pdf": "113_宜蘭縣_宜蘭縣氣候變遷調適執行方案 113 年成果報告.pdf"},
+  {"no": "32", "chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜114", "title": "宜蘭縣第二期溫室氣體減量執行方案 113 年成果報告", "desc": "呈現 113 年宜蘭縣減碳成果與部門改善程度。", "pdf": "114_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案 113 年成果報告.pdf"},
+  {"no": "33", "chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜112", "title": "宜蘭縣第二期溫室氣體減量執行方案 - 111 年成果報告", "desc": "減緩與調適並行。", "pdf": "112_宜蘭縣_宜蘭縣第二期溫室氣體減量執行方案 - 111 年成果報告.pdf"},
+  {"no": "34", "chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜110", "title": "宜蘭縣第一期溫室氣體管制執行方案成果報告", "desc": "建立縣市 GHG 減量制度。", "pdf": "110_宜蘭縣_宜蘭縣第一期溫室氣體管制執行方案成果報告.pdf"},
+  {"no": "35", "chip": "DRR", "type": "防災", "meta": "宜蘭縣｜112", "title": "112年宜蘭縣水災危險潛勢地區保全計畫", "desc": "強化淹水高風險地區保全與應變。", "pdf": "112_宜蘭縣_112年宜蘭縣水災危險潛勢地區保全計畫.pdf"},
+  {"no": "36", "chip": "MITI", "type": "減緩", "meta": "宜蘭縣｜103–109", "title": "宜蘭縣低碳永續家園運作體系及執行成效管考計畫（103–109）", "desc": "社區低碳與能源節約。", "pdf": "103-109_宜蘭縣_宜蘭縣低碳永續家園運作體系及執行成效管考計畫.pdf"},
+  {"no": "37", "chip": "LAND", "type": "國土/環境", "meta": "宜蘭縣｜110", "title": "宜蘭縣國土計畫(核定本)(110年4月)", "desc": "多面向強化地方氣候韌性。", "pdf": "110_宜蘭縣_宜蘭縣國土計畫(核定本)(110年4月).pdf"},
+  {"no": "38", "chip": "GOV", "type": "治理", "meta": "宜蘭縣｜106", "title": "106年度宜蘭縣環保局因應氣候變遷執行計畫", "desc": "提升節能與治理能力。", "pdf": "106_宜蘭縣_106年度宜蘭縣環保局因應氣候變遷執行計畫.pdf"},
+  {"no": "39", "chip": "LAND", "type": "國土/環境", "meta": "宜蘭縣｜110", "title": "110年宜蘭縣環境保護計畫(第七版)", "desc": "整合減緩與調適的環境治理。", "pdf": "110_宜蘭縣_110年宜蘭縣環境保護計畫(第七版).pdf"}
 ];
   const grid = document.getElementById("grid");
   const q = document.getElementById("q");
@@ -309,7 +335,7 @@ const DATA = [
     const key = norm(q.value);
     const t = type.value;
     return DATA.filter(d=>{
-      const hitType = (t==="all") ? true : d.type===t;
+      const hitType = (t==="all") ? true : (t==="new" ? !!d.isNew : d.type===t);
       const hay = norm([d.type,d.meta,d.title,d.desc].join(" "));
       const hitKey = key ? hay.includes(key) : true;
       return hitType && hitKey;
@@ -338,17 +364,17 @@ const DATA = [
     count.textContent = rows.length;
 
     grid.innerHTML = rows.map(d => `
-      <article class="tile" data-pdf="${encodeURI(d.pdf)}" data-title="${escapeHtml(d.title)}">
+      <article class="tile" data-pdf="${d.pdf?encodeURI(d.pdf):""}" data-url="${d.url?escapeHtml(d.url):""}" data-title="${escapeHtml(d.title)}">
         <div class="rail">
           <div class="num">${escapeHtml(d.no)}</div>
           <div class="chip">${escapeHtml(d.chip)}</div>
         </div>
         <div class="body">
-          <a class="titlelink" href="javascript:void(0)">${escapeHtml(d.title)}</a>
+          ${d.isNew?'<span class="newtag">115年新增</span>':''}<a class="titlelink" href="javascript:void(0)">${escapeHtml(d.title)}</a>
           <p class="desc">${escapeHtml(d.desc)}</p>
           <div class="footer">
             <span class="meta">${escapeHtml(d.type)}｜${escapeHtml(d.meta)}</span>
-            <button class="btn" type="button">↗ 查看</button>
+            <button class="btn" type="button">${d.url?(d.type==="學術研究"?"↗ 期刊頁面":"↗ 開啟"):"↗ 查看"}</button>
           </div>
         </div>
       </article>
@@ -357,7 +383,8 @@ const DATA = [
     grid.querySelectorAll(".tile").forEach(tile=>{
       const pdf = tile.dataset.pdf;
       const title = tile.dataset.title;
-      const open = ()=>openPdf(pdf, title);
+      const url = tile.dataset.url;
+      const open = url ? ()=>window.open(url,"_blank","noopener") : ()=>openPdf(pdf, title);
 
       tile.querySelector(".titlelink").addEventListener("click", open);
       tile.querySelector(".btn").addEventListener("click", open);
